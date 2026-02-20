@@ -20,8 +20,8 @@ function App(){
   return (
     <>
     <AlertBox type = {'success'} message={"It's feel good"}/>
-    <UserProfileCard user={user} showEmail= {true} showRole= {true}/>
-    <ProductDisplay product={product} showDescription={true} showStockStatus={true} />
+    <UserProfileCard user={user} showEmail= {true} showRole= {true} onEdit={(id) => console.log(id)}/>
+    <ProductDisplay product={product} showDescription={true} showStockStatus={true} onAddToCart={(id) => console.log(id)}/>
     </>
     
   )

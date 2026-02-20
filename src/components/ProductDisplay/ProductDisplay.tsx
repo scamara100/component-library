@@ -1,9 +1,7 @@
 import type { ProductDisplayProps } from "../../types"
 
 export function ProductDisplay(props: ProductDisplayProps){
-  const product = props.product
-  const showDescription = props.showDescription
-  const showStockStatus = props.showStockStatus
+  const {product, showDescription, showStockStatus, onAddToCart, children} = props
 
 
   return(
@@ -13,6 +11,8 @@ export function ProductDisplay(props: ProductDisplayProps){
           <p>{product.price}</p>
           {showDescription? <p>{product.description}</p>: false}
           {showStockStatus == true ? <p>{product.inStock}</p>: false }
+          {onAddToCart && ( <button onClick={() => onAddToCart(product.id)}> Add To Cart</button>)}
+          {children}
       </div>
   )
 }
